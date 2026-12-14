@@ -20,7 +20,7 @@ The fastest way to get started:
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/BahnVision.git
+git clone https://github.com/rburketaylor/BahnVision.git
 cd BahnVision
 
 # Start all services

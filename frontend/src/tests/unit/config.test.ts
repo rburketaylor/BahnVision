@@ -18,7 +18,6 @@ describe('config', () => {
 
     it('has all required properties', () => {
       expect(config).toHaveProperty('apiBaseUrl')
-      expect(config).toHaveProperty('sentryDsn')
       expect(config).toHaveProperty('enableDebugLogs')
       expect(config).toHaveProperty('mapTileUrl')
       expect(config).toHaveProperty('mapAttribution')
@@ -44,12 +43,6 @@ describe('config', () => {
     it('has a default value when env var is not set', () => {
       // In test environment, should default to localhost
       expect(config.apiBaseUrl).toContain('localhost')
-    })
-  })
-
-  describe('sentryDsn', () => {
-    it('is undefined or a string', () => {
-      expect(config.sentryDsn === undefined || typeof config.sentryDsn === 'string').toBe(true)
     })
   })
 
