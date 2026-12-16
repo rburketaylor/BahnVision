@@ -5,7 +5,6 @@
 
 interface Config {
   apiBaseUrl: string
-  sentryDsn: string | undefined
   enableDebugLogs: boolean
   mapTileUrl: string
   mapAttribution: string
@@ -16,7 +15,6 @@ interface Config {
 
 export const config: Config = {
   apiBaseUrl: import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000',
-  sentryDsn: import.meta.env.VITE_SENTRY_DSN,
   enableDebugLogs: import.meta.env.VITE_ENABLE_DEBUG_LOGS === 'true',
   mapTileUrl:
     import.meta.env.VITE_MAP_TILE_URL || 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',

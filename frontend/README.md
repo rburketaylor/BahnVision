@@ -34,9 +34,9 @@ Create a `.env` file (see `.env.example`):
 ```bash
 VITE_API_BASE_URL=http://localhost:8000
 VITE_ENABLE_DEBUG_LOGS=false
+```
 
 See `docs/runtime-configuration.md` for cross-project configuration details.
-```
 
 ## Available Scripts
 

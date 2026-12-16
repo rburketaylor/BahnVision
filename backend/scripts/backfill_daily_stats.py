@@ -9,12 +9,13 @@ realtime_station_stats_daily for improved query performance.
 import asyncio
 import sys
 from datetime import date, timedelta
+from pathlib import Path
 
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 from sqlalchemy.orm import sessionmaker
 
 # Add parent directory to path for imports
-sys.path.insert(0, "/home/burket/Git/BahnVision/backend")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app.core.config import get_settings
 from app.services.daily_aggregation_service import DailyAggregationService
