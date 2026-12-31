@@ -497,7 +497,8 @@ jobs:
   # =============================================================================
 
   test-e2e:
-    runs-on: ubuntu-latest
+    # Pin to 24.04: Playwright does not yet support GitHub's ubuntu-26.04 runners
+    runs-on: ubuntu-24.04
     needs: [test-backend, test-frontend]
     # Skip E2E for Dependabot - unit tests are sufficient for dep updates
     if: github.actor != 'dependabot[bot]'
