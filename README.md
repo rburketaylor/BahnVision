@@ -7,6 +7,7 @@ Real-time German transit data API and dashboard. Live departures, station search
 ### Docker (Recommended)
 
 ```bash
+cp .env.example .env
 docker compose up --build
 ```
 

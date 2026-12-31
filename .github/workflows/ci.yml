@@ -303,7 +303,7 @@ jobs:
            contains(github.event.head_commit.message, '[security]'))
         run: |
           pip install bandit==1.9.2 pip-audit>=2.10.0
-          bandit -r backend/app -f sarif -o bandit-report.sarif || true
+          bandit -r backend/app -f json -o bandit-report.json || true
           pip-audit -r backend/requirements.txt --format json --output pip-audit-report.json
 
       # Node setup for frontend
@@ -333,12 +333,6 @@ jobs:
           cd frontend
           npm audit --audit-level=high --json > npm-audit.json
 
-      - name: Upload Bandit results to GitHub Security tab
-        if: matrix.setup == 'python' && hashFiles('bandit-report.sarif') != ''
-        uses: github/codeql-action/upload-sarif@v4
-        with:
-          sarif_file: bandit-report.sarif
-
       - name: Upload security reports
         if: always()
         uses: actions/upload-artifact@v7
@@ -346,7 +340,7 @@ jobs:
           name: security-reports-${{ matrix.component }}
           if-no-files-found: ignore
           path: |
-            bandit-report.sarif
+            bandit-report.json
             pip-audit-report.json
             frontend/npm-audit.json
 

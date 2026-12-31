@@ -4,7 +4,7 @@
   "testRunner": "vitest",
   "checkers": ["typescript"],
   "tsconfigFile": "tsconfig.json",
-  "reporters": ["html", "clear-text", "progress", "dashboard"],
+  "reporters": ["html", "clear-text", "progress"],
   "concurrency": 4,
   "timeoutMS": 60000,
   "mutate": [
@@ -20,9 +20,6 @@
     "high": 80,
     "low": 60,
     "break": 50
-  },
-  "dashboard": {
-    "reportType": "full"
   },
   "vitest": {
     "configFile": "vitest.config.ts"
