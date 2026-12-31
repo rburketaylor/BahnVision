@@ -39,7 +39,8 @@ services:
     ports:
       - "${BACKEND_HOST_BIND:-127.0.0.1}:${BACKEND_HOST_PORT:-8000}:8000"
     env_file:
-      - .env
+      - path: .env
+        required: false
     environment:
       VALKEY_URL: ${VALKEY_URL:-valkey://valkey:6379/0}
       VALKEY_CACHE_TTL_SECONDS: ${VALKEY_CACHE_TTL_SECONDS:-30}
@@ -123,7 +124,8 @@ services:
   daily-aggregation:
     image: alpine:3.23.3
     env_file:
-      - .env
+      - path: .env
+        required: false
     command: >
       sh -c "
       echo '0 2 * * * /bin/sh /scripts/run-daily-aggregation.sh' | crontab -

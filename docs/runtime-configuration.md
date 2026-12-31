@@ -44,6 +44,9 @@ Place variables in the root `.env` or export them in the shell. Defaults are sho
 - `DATABASE_POOL_RECYCLE_SECONDS` (1800) — Recycle pooled DB connections after this many seconds.
 - `DATABASE_POOL_PRE_PING` (True) — Validate pooled DB connections before use.
 - `DATABASE_ECHO` (False) — Verbose SQL logging.
+- `GTFS_FEED_URL` (https://download.gtfs.de/germany/free/latest.zip) — GTFS static feed ZIP URL.
+- `GTFS_RT_ENABLED` (false) — Enable GTFS realtime collection.
+- `GTFS_RT_FEED_URL` (https://realtime.gtfs.de/realtime-free.pb) — GTFS realtime protobuf feed URL.
 - `ADMIN_API_KEY` — Required bearer/API key for privileged admin endpoints (for example `POST /api/v1/heatmap/aggregate-daily`).
 
 Notes
@@ -85,7 +88,6 @@ Place variables in `frontend/.env` (or use `frontend/.env.local` for local overr
 
 - `VITE_API_BASE_URL` — Backend API base URL (e.g., http://localhost:8000).
 - `VITE_ENABLE_DEBUG_LOGS` — `true`/`false` to control debug logging.
-- `VITE_SENTRY_DSN` — Optional Sentry DSN for error tracking.
 - `VITE_MAP_TILE_URL` — Optional map tile URL.
 - `VITE_MAP_ATTRIBUTION` — Optional map attribution HTML.
 
