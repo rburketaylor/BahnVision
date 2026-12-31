@@ -360,7 +360,7 @@ jobs:
         run: |
           python -m venv .semgrep-venv
           source .semgrep-venv/bin/activate
-          pip install semgrep==1.142.0
+          pip install semgrep==1.142.0 pydantic==2.11.9
           semgrep --config=auto \
             --config=p/security-audit \
             --config=p/owasp-top-ten \
@@ -395,7 +395,7 @@ jobs:
         run: |
           python -m venv .semgrep-venv
           source .semgrep-venv/bin/activate
-          pip install semgrep==1.142.0
+          pip install semgrep==1.142.0 pydantic==2.11.9
           semgrep --config=auto \
             --config=p/security-audit \
             --config=p/owasp-top-ten \
